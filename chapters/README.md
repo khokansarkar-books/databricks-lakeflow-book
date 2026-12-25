@@ -169,6 +169,7 @@ Chapters 13 and 21 have no separate listings here: Chapter 13 is about AI assist
 | --- | --- | --- |
 | 17.1 | [`17.1-the-fleetpulse-bundle.yml`](ch17-cicd-with-bundles/17.1-the-fleetpulse-bundle.yml) | Complete |
 | 17.3 | [`17.3-unit-tests-keep-logic-testable.py`](ch17-cicd-with-bundles/17.3-unit-tests-keep-logic-testable.py) | Complete |
+| 17.3 | [`17.3-pytest.ini`](ch17-cicd-with-bundles/17.3-pytest.ini) | Complete |
 | 17.3 | [`17.3-pipeline-tests-sample-data-plus-expected-numbers.sql`](ch17-cicd-with-bundles/17.3-pipeline-tests-sample-data-plus-expected-numbers.sql) | Complete |
 | 17.4 | [`17.4-the-workflow-file.yml`](ch17-cicd-with-bundles/17.4-the-workflow-file.yml) | Complete |
 

@@ -5,8 +5,7 @@ resources:
   jobs:
     fleetpulse_main:
       name: fleetpulse_main
-      run_as:
-        service_principal_name: ${var.run_as_sp}      # application ID
+      # The run-as identity is set per target in databricks.yml (section 17.1)
       trigger:
         file_arrival:
           url: /Volumes/${var.catalog}/landing/fuel_cards/
@@ -38,12 +37,15 @@ resources:
             warehouse_id: ${var.warehouse_id}
             file:
               path: ../src/checks/reconcile_gold.sql
+            parameters:
+              catalog: ${var.catalog}     # check the environment the job runs in
 
-        - task_key: refresh_ops_dashboard
-          depends_on:
-            - task_key: transform
-          dashboard_task:
-            dashboard_id: ${var.ops_dashboard_id}
+        # Add once the operations dashboard exists (section 18.5):
+        # - task_key: refresh_ops_dashboard
+        #   depends_on:
+        #     - task_key: transform
+        #   dashboard_task:
+        #     dashboard_id: <your-dashboard-id>
 
       email_notifications:
         on_failure: [fleetpulse-oncall@example.com]
