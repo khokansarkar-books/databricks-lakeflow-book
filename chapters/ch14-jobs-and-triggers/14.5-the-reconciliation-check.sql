@@ -2,7 +2,7 @@
 
 -- src/checks/reconcile_gold.sql
 SELECT assert_true(
-  (SELECT sum(shipments) FROM fleetpulse_prod.gold.failed_deliveries_monthly)
-  = (SELECT count(*)     FROM fleetpulse_prod.silver.shipments),
+  (SELECT sum(shipments) FROM IDENTIFIER(:catalog || '.gold.failed_deliveries_monthly'))
+  = (SELECT count(*)     FROM IDENTIFIER(:catalog || '.silver.shipments')),
   'Gold shipment total does not match silver'
 );

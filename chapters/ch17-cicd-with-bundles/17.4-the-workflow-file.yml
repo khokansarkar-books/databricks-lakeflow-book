@@ -11,6 +11,7 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    environment: test                # gives this job the test credentials
     steps:
       - uses: actions/checkout@v4
       - uses: databricks/setup-cli@main
@@ -22,6 +23,8 @@ jobs:
           DATABRICKS_HOST: ${{ vars.TEST_HOST }}
           DATABRICKS_CLIENT_ID: ${{ secrets.TEST_SP_CLIENT_ID }}
           DATABRICKS_CLIENT_SECRET: ${{ secrets.TEST_SP_SECRET }}
+          BUNDLE_VAR_run_as_sp: ${{ vars.TEST_SP_APP_ID }}
+          BUNDLE_VAR_warehouse_id: ${{ vars.TEST_WAREHOUSE_ID }}
 
   deploy_test:
     if: github.ref == 'refs/heads/main'
@@ -57,4 +60,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: databricks/setup-cli@main
+      - run: databricks bundle validate -t prod
       - run: databricks bundle deploy -t prod

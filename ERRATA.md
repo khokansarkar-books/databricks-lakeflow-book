@@ -2,17 +2,17 @@
 
 ## Corrections to the printed listings
 
-The files in `chapters/` are as printed. The project in `fleetpulse/` includes these corrections.
+The January 2027 edition of the book was corrected on 25 December 2026. Copies bought earlier may still show the original listings below. The files in `chapters/` now match the corrected book, and the project in `fleetpulse/` already included these fixes.
 
-| Section | Listing | Issue | Correction in `fleetpulse/` |
+| Section | Listing | Issue in earlier copies | Correction |
 | --- | --- | --- | --- |
-| 2.4 | Production grants | The service principal has no grants on the `ops` schema, which the pipelines write to | Added in `setup/03_production_grants.sql` |
-| 2.6 | Sample-data script | The catalog is fixed as `fleetpulse_dev`, so the CI run in section 17.4 would not fill `fleetpulse_test` | Takes a `--catalog` argument. The data is unchanged |
-| 14.5 | `reconcile_gold.sql` | Always reads `fleetpulse_prod`, even when the job runs in development or test | The job passes the catalog as a parameter |
-| 14.5, 17.1 | `main_job.yml` and `databricks.yml` | `ops_dashboard_id` is used but never declared, so the bundle does not validate | The dashboard task is commented out until you have a dashboard |
-| 17.1 | `databricks.yml` | `run_as_sp` has no default, so the development target asks for a service principal it does not use | Empty default added |
-| 17.3, 17.4 | Unit tests | `pytest tests/unit` cannot import `utilities` | `pytest.ini` sets the Python path |
-| 17.4 | Workflow, `validate` job | The test credentials and two required bundle variables are not available to this job | Test environment and variables added |
+| 2.4 | Production grants | The service principal has no grants on the `ops` schema, which the pipelines write to | Grant on `fleetpulse_prod.ops` added |
+| 2.6 | Sample-data script | The catalog is fixed as `fleetpulse_dev`, so the CI run in section 17.4 would not fill `fleetpulse_test` | Takes a `--catalog` argument and refuses `_prod` catalogs. The data is unchanged |
+| 14.5 | `reconcile_gold.sql` | Always reads `fleetpulse_prod`, even when the job runs in development or test | The job passes the catalog as the `:catalog` parameter |
+| 14.5, 17.1 | `main_job.yml` and `databricks.yml` | `ops_dashboard_id` is used but never declared, so the bundle does not validate | The dashboard task is commented out until the dashboard exists (section 18.5) |
+| 14.5, 17.1 | `main_job.yml` and `databricks.yml` | `run_as_sp` has no default, and the job sets its own `run_as`, so the development target asks for a service principal it does not use | Empty default added; the run-as identity comes from each target |
+| 17.3, 17.4 | Unit tests | `pytest tests/unit` cannot import `utilities`, and the printed test sits in `tests/` | Test moved to `tests/unit/`; `pytest.ini` added |
+| 17.4 | Workflow, `validate` job | The test credentials and two required bundle variables are not available to this job | Test environment and variables added; `deploy_prod` validates before it deploys |
 
 ## Added to complete the project
 

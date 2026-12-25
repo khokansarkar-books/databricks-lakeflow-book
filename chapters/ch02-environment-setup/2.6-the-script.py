@@ -6,7 +6,16 @@ import csv, json, math, random
 from datetime import datetime, timedelta
 from pathlib import Path
 
-CATALOG = "fleetpulse_dev"
+import argparse
+from pyspark.sql import SparkSession
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--catalog", default="fleetpulse_dev")
+CATALOG = parser.parse_known_args()[0].catalog   # notebook arguments are ignored
+if CATALOG.endswith("_prod"):
+    raise SystemExit("Refusing to write sample data to a production catalog")
+
+spark = SparkSession.builder.getOrCreate()
 random.seed(42)  # same data every run
 
 VOLUMES = ["salesforce_sim", "transport_cdc", "fuel_cards", "depot_scans", "telematics"]

@@ -11,7 +11,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return 2 * 6371 * math.asin(math.sqrt(a))
 
 
-# tests/test_geo.py
+# tests/unit/test_geo.py
 from utilities.geo import haversine_km
 
 

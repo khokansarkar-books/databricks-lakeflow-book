@@ -14,7 +14,8 @@ variables:
     description: Which silver adapters to load (sim or live)
     default: sim
   run_as_sp:
-    description: Application ID of the environment's service principal
+    description: Application ID of the environment's service principal (test and prod)
+    default: ""        # development runs as you
   warehouse_id:
     description: SQL warehouse for SQL tasks
   kafka_bootstrap:
