@@ -1,0 +1,16 @@
+# Mastering Databricks Lakeflow | Section 19.2 Choose a Performance Mode
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+# resources/main_job.yml (excerpt)
+resources:
+  jobs:
+    fleetpulse_main:
+      performance_target: STANDARD
+
+# databricks.yml (excerpt)
+targets:
+  dev:
+    resources:
+      jobs:
+        fleetpulse_main:
+          performance_target: PERFORMANCE_OPTIMIZED   # engineers are waiting

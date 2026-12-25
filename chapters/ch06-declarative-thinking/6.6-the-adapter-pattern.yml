@@ -1,0 +1,18 @@
+# Mastering Databricks Lakeflow | Section 6.6 FleetPulse: Source Adapters and the First Silver Tables | The adapter pattern
+
+# resources/transform.yml (excerpt)
+resources:
+  pipelines:
+    fleetpulse_transform:
+      libraries:
+        - glob:
+            include: ../src/transform/adapters/${var.adapter_set}/**
+        - glob:
+            include: ../src/transform/silver/**
+
+# databricks.yml (excerpt)
+targets:
+  dev:
+    variables: { catalog: fleetpulse_dev,  adapter_set: sim }
+  prod:
+    variables: { catalog: fleetpulse_prod, adapter_set: live }

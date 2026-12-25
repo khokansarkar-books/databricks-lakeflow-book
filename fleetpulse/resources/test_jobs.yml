@@ -1,0 +1,30 @@
+# Two helper jobs for development and test (section 17.4). They are never deployed to production.
+targets:
+  dev:
+    resources: &sample_jobs
+      jobs:
+        load_sample_data:
+          name: load_sample_data
+          tasks:
+            - task_key: generate
+              environment_key: default
+              spark_python_task:
+                python_file: ../scripts/generate_sample_data.py
+                parameters: ["--catalog", "${var.catalog}"]
+          environments:
+            - environment_key: default
+              spec:
+                environment_version: "4"
+
+        check_expected_counts:
+          name: check_expected_counts
+          tasks:
+            - task_key: check_counts
+              sql_task:
+                warehouse_id: ${var.warehouse_id}
+                file:
+                  path: ../tests/pipeline/expected_counts.sql
+                parameters:
+                  catalog: ${var.catalog}
+  test:
+    resources: *sample_jobs

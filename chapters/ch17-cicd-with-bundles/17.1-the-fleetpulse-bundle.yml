@@ -1,0 +1,56 @@
+# Mastering Databricks Lakeflow | Section 17.1 The FleetPulse Bundle
+
+# databricks.yml
+bundle:
+  name: fleetpulse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment
+  adapter_set:
+    description: Which silver adapters to load (sim or live)
+    default: sim
+  run_as_sp:
+    description: Application ID of the environment's service principal
+  warehouse_id:
+    description: SQL warehouse for SQL tasks
+  kafka_bootstrap:
+    description: Kafka brokers for scans and alerts
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fleetpulse-dev.cloud.databricks.com
+    variables:
+      catalog: fleetpulse_dev
+      adapter_set: sim
+
+  test:
+    mode: production
+    workspace:
+      host: https://fleetpulse-test.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/fleetpulse/test
+    run_as:
+      service_principal_name: ${var.run_as_sp}
+    variables:
+      catalog: fleetpulse_test
+      adapter_set: live
+
+  prod:
+    mode: production
+    workspace:
+      host: https://fleetpulse-prod.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/fleetpulse/prod
+    git:
+      branch: main
+    run_as:
+      service_principal_name: ${var.run_as_sp}
+    variables:
+      catalog: fleetpulse_prod
+      adapter_set: live

@@ -1,0 +1,27 @@
+# Continuous pipelines from Chapter 11. They run, and cost money, until you stop them.
+resources:
+  pipelines:
+    fleetpulse_live:
+      name: fleetpulse_live
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      continuous: true
+      libraries:
+        - glob:
+            include: ../../src/live/**
+
+    # Real-time mode has its own runtime and channel requirements. Check section 11.2 and the
+    # current documentation before you start this pipeline.
+    fleetpulse_alerts:
+      name: fleetpulse_alerts
+      catalog: ${var.catalog}
+      schema: ops
+      serverless: true
+      continuous: true
+      configuration:
+        kafka_bootstrap: ${var.kafka_bootstrap}
+        spark.databricks.streaming.realTimeMode.enabled: "true"
+      libraries:
+        - glob:
+            include: ../../src/alerts/**

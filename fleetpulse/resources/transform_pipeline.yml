@@ -1,0 +1,27 @@
+# fleetpulse_transform: bronze to silver and gold. Chapters 6 to 10.
+resources:
+  pipelines:
+    fleetpulse_transform:
+      name: fleetpulse_transform
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      root_path: ..                    # lets source files import from utilities/
+      configuration:
+        catalog: ${var.catalog}
+      libraries:
+        - glob:
+            include: ../src/adapters/${var.adapter_set}/**
+        - glob:
+            include: ../src/silver/**
+        - glob:
+            include: ../src/ops/**
+        - glob:
+            include: ../src/gold/**
+      event_log:                       # section 18.2
+        catalog: ${var.catalog}
+        schema: ops
+        name: transform_event_log
+      notifications:                   # section 18.4: use your own address
+        - email_recipients: [fleetpulse-oncall@example.com]
+          alerts: [on-update-fatal-failure, on-flow-failure]

@@ -1,0 +1,16 @@
+# Mastering Databricks Lakeflow | Section 15.4 Looping with For Each | FleetPulse: one report per region
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+- task_key: regional_reports
+  depends_on:
+    - task_key: month_end_close
+  for_each_task:
+    inputs: "{{tasks.check_month_end.values.active_regions}}"
+    concurrency: 4
+    task:
+      task_key: regional_report_iteration
+      notebook_task:
+        notebook_path: ../src/reports/regional_month_end.py
+        base_parameters:
+          region: "{{input}}"
+          month: "{{job.parameters.start_date}}"

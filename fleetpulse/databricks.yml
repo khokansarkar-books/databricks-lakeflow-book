@@ -1,0 +1,57 @@
+# Section 17.1. Replace the three workspace hosts with your own.
+bundle:
+  name: fleetpulse
+
+include:
+  - resources/*.yml
+  # Uncomment when the Salesforce, SQL Server and Kafka connections exist (Chapters 4, 5 and 11):
+  # - resources/live/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment
+  adapter_set:
+    description: Which silver adapters to load (sim or live)
+    default: sim
+  run_as_sp:
+    description: Application ID of the environment's service principal (test and prod)
+    default: ""
+  warehouse_id:
+    description: ID of the SQL warehouse for SQL tasks (required; pass with --var or BUNDLE_VAR_warehouse_id)
+  kafka_bootstrap:
+    description: Kafka brokers for scans and alerts
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fleetpulse-dev.cloud.databricks.com
+    variables:
+      catalog: fleetpulse_dev
+      adapter_set: sim
+
+  test:
+    mode: production
+    workspace:
+      host: https://fleetpulse-test.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/fleetpulse/test
+    run_as:
+      service_principal_name: ${var.run_as_sp}
+    variables:
+      catalog: fleetpulse_test
+      adapter_set: live
+
+  prod:
+    mode: production
+    workspace:
+      host: https://fleetpulse-prod.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/fleetpulse/prod
+    git:
+      branch: main
+    run_as:
+      service_principal_name: ${var.run_as_sp}
+    variables:
+      catalog: fleetpulse_prod
+      adapter_set: live

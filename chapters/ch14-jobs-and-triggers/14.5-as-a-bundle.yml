@@ -1,0 +1,50 @@
+# Mastering Databricks Lakeflow | Section 14.5 FleetPulse: The Main Orchestration Job | As a bundle
+
+# resources/main_job.yml
+resources:
+  jobs:
+    fleetpulse_main:
+      name: fleetpulse_main
+      run_as:
+        service_principal_name: ${var.run_as_sp}      # application ID
+      trigger:
+        file_arrival:
+          url: /Volumes/${var.catalog}/landing/fuel_cards/
+          min_time_between_triggers_seconds: 600
+          wait_after_last_change_seconds: 120
+      tasks:
+        - task_key: ingest_files
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.fleetpulse_ingest.id}
+          max_retries: 2
+          min_retry_interval_millis: 600000
+
+        - task_key: transform
+          depends_on:
+            - task_key: ingest_files
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.fleetpulse_transform.id}
+          timeout_seconds: 2700
+          health:
+            rules:
+              - metric: RUN_DURATION_SECONDS
+                op: GREATER_THAN
+                value: 900
+
+        - task_key: reconcile
+          depends_on:
+            - task_key: transform
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/checks/reconcile_gold.sql
+
+        - task_key: refresh_ops_dashboard
+          depends_on:
+            - task_key: transform
+          dashboard_task:
+            dashboard_id: ${var.ops_dashboard_id}
+
+      email_notifications:
+        on_failure: [fleetpulse-oncall@example.com]
+        on_duration_warning_threshold_exceeded: [fleetpulse-oncall@example.com]

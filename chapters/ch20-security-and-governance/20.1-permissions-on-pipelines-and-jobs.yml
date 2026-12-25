@@ -1,0 +1,9 @@
+# Mastering Databricks Lakeflow | Section 20.1 Identities: Who Runs What | Permissions on pipelines and jobs
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+# resources/transform_pipeline.yml (excerpt)
+      permissions:
+        - group_name: fleetpulse-engineers
+          level: CAN_VIEW
+        - group_name: fleetpulse-oncall
+          level: CAN_RUN

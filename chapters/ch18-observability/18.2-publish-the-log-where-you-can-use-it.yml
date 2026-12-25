@@ -1,0 +1,14 @@
+# Mastering Databricks Lakeflow | Section 18.2 The Pipeline Event Log | Publish the log where you can use it
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+# resources/transform_pipeline.yml (excerpt)
+resources:
+  pipelines:
+    fleetpulse_transform:
+      name: fleetpulse_transform
+      catalog: ${var.catalog}
+      schema: silver
+      event_log:
+        catalog: ${var.catalog}
+        schema: ops
+        name: transform_event_log

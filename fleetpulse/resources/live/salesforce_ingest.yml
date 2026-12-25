@@ -1,0 +1,36 @@
+# Section 4.2. Needs the fleetpulse_salesforce connection.
+resources:
+  pipelines:
+    fleetpulse_salesforce_ingest:
+      name: fleetpulse_salesforce_ingest
+      catalog: ${var.catalog}          # where the event log lives
+      schema: ops
+      ingestion_definition:
+        connection_name: fleetpulse_salesforce
+        objects:
+          - table:
+              source_schema: objects
+              source_table: Account
+              destination_catalog: ${var.catalog}
+              destination_schema: bronze
+              destination_table: customers_raw
+              table_configuration:
+                scd_type: SCD_TYPE_2    # keep customer history (section 4.5)
+          - table:
+              source_schema: objects
+              source_table: Contract
+              destination_catalog: ${var.catalog}
+              destination_schema: bronze
+              destination_table: contracts_raw
+
+  jobs:
+    fleetpulse_salesforce_hourly:
+      name: fleetpulse_salesforce_hourly
+      trigger:
+        periodic:
+          interval: 1
+          unit: HOURS
+      tasks:
+        - task_key: ingest
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.fleetpulse_salesforce_ingest.id}

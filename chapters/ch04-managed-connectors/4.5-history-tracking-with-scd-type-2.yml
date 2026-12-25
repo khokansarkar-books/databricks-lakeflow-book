@@ -1,0 +1,6 @@
+# Mastering Databricks Lakeflow | Section 4.5 History, Schema Changes, Schedules and Cost | History tracking with SCD type 2
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+table_configuration:
+  scd_type: SCD_TYPE_2       # SCD_TYPE_1 is the default
+  sequence_by: last_updated  # optional: the column that orders versions

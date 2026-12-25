@@ -1,0 +1,21 @@
+# fleetpulse_ingest: files (and, with live adapters, Kafka) into bronze. Chapters 3 and 5.
+resources:
+  pipelines:
+    fleetpulse_ingest:
+      name: fleetpulse_ingest
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      root_path: ..
+      configuration:
+        catalog: ${var.catalog}
+        kafka_bootstrap: ${var.kafka_bootstrap}
+      libraries:
+        - glob:
+            include: ../src/bronze/common/**
+        - glob:
+            include: ../src/bronze/${var.adapter_set}/**
+      event_log:
+        catalog: ${var.catalog}
+        schema: ops
+        name: ingest_event_log

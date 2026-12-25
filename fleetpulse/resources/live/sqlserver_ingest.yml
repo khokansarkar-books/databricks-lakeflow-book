@@ -1,0 +1,34 @@
+# Section 4.3. Needs the fleetpulse_sqlserver connection.
+resources:
+  pipelines:
+    fleetpulse_tms_gateway:
+      name: fleetpulse_tms_gateway
+      gateway_definition:
+        connection_name: fleetpulse_sqlserver
+        gateway_storage_catalog: ${var.catalog}
+        gateway_storage_schema: landing
+        gateway_storage_name: tms_gateway_staging
+
+    fleetpulse_tms_ingest:
+      name: fleetpulse_tms_ingest
+      catalog: ${var.catalog}
+      schema: ops
+      ingestion_definition:
+        ingestion_gateway_id: ${resources.pipelines.fleetpulse_tms_gateway.id}
+        objects:
+          - table:
+              source_catalog: transport
+              source_schema: dbo
+              source_table: shipments
+              destination_catalog: ${var.catalog}
+              destination_schema: bronze
+          # The same table with history, for silver.shipment_status_history (section 9.5)
+          - table:
+              source_catalog: transport
+              source_schema: dbo
+              source_table: shipments
+              destination_catalog: ${var.catalog}
+              destination_schema: bronze
+              destination_table: shipments_history
+              table_configuration:
+                scd_type: SCD_TYPE_2

@@ -1,0 +1,14 @@
+# Mastering Databricks Lakeflow | Section 12.4 From Prototype to Production | Deploy it with a bundle
+
+# resources/finance_reports.yml
+resources:
+  jobs:
+    finance_fuel_weekly:
+      name: finance_fuel_weekly
+      schedule:
+        quartz_cron_expression: "0 0 6 ? * MON"
+        timezone_id: Asia/Kolkata
+      tasks:
+        - task_key: fuel_spend_weekly
+          notebook_task:
+            notebook_path: ../designer/finance/fuel_spend_weekly.designer.ipynb

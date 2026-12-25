@@ -1,0 +1,7 @@
+# Mastering Databricks Lakeflow | Section 18.4 Alerts That Reach a Person | Layer 1: the job and the pipeline fail loudly
+# FRAGMENT: part of a larger file. It does not run on its own.
+
+# resources/transform_pipeline.yml (excerpt)
+      notifications:
+        - email_recipients: [fleetpulse-oncall@example.com]
+          alerts: [on-update-fatal-failure, on-flow-failure]

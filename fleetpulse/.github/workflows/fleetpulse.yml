@@ -1,0 +1,63 @@
+# Section 17.4. GitHub only runs workflows at the root of a repository, so this file is inactive here.
+# Copy the fleetpulse folder into its own repository to use it.
+name: fleetpulse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    environment: test                # gives this job the test credentials
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: pip install pytest pyspark
+      - run: pytest tests/unit
+      - run: |
+          databricks bundle validate -t test   # prod is validated in deploy_prod, with prod credentials
+        env:
+          DATABRICKS_HOST: ${{ vars.TEST_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ secrets.TEST_SP_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.TEST_SP_SECRET }}
+          BUNDLE_VAR_run_as_sp: ${{ vars.TEST_SP_APP_ID }}
+          BUNDLE_VAR_warehouse_id: ${{ vars.TEST_WAREHOUSE_ID }}
+
+  deploy_test:
+    if: github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: test
+    env:
+      DATABRICKS_HOST: ${{ vars.TEST_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.TEST_SP_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.TEST_SP_SECRET }}
+      BUNDLE_VAR_run_as_sp: ${{ vars.TEST_SP_APP_ID }}
+      BUNDLE_VAR_warehouse_id: ${{ vars.TEST_WAREHOUSE_ID }}
+      BUNDLE_VAR_adapter_set: sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle deploy -t test
+      - run: databricks bundle run -t test load_sample_data
+      - run: databricks bundle run -t test fleetpulse_ingest --full-refresh-all
+      - run: databricks bundle run -t test fleetpulse_transform --full-refresh-all
+      - run: databricks bundle run -t test check_expected_counts
+
+  deploy_prod:
+    needs: deploy_test
+    runs-on: ubuntu-latest
+    environment: production          # requires a reviewer's approval
+    env:
+      DATABRICKS_HOST: ${{ vars.PROD_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.PROD_SP_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.PROD_SP_SECRET }}
+      BUNDLE_VAR_run_as_sp: ${{ vars.PROD_SP_APP_ID }}
+      BUNDLE_VAR_warehouse_id: ${{ vars.PROD_WAREHOUSE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle validate -t prod
+      - run: databricks bundle deploy -t prod
