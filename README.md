@@ -1,9 +1,52 @@
-# Mastering Databricks Lakeflow: companion code
+<p align="center">
+  <a href="https://www.amazon.com/dp/B0GZ46MK6C"><img src="docs/images/cover.jpg" alt="Mastering Databricks Lakeflow, January 2027 edition, by Khokan Sarkar" width="260"></a>
+</p>
 
-Code for **Mastering Databricks Lakeflow** by **Khokan Sarkar**, January 2027 edition.
-Part of *The Databricks Data and AI Engineering Series*.
+<h1 align="center">Mastering Databricks Lakeflow</h1>
 
-The book builds one data platform for FleetPulse, a fictional logistics company. This repository holds that platform as a project you can deploy, plus every code listing from the book.
+<p align="center"><b>Ingestion, Declarative Pipelines and Orchestration on the Lakehouse</b><br>
+Companion code for the book by <b>Khokan Sarkar</b> · January 2027 edition<br>
+<i>The Databricks Data and AI Engineering Series</i></p>
+
+<p align="center">
+  <a href="https://www.amazon.com/dp/B0GZ46MK6C"><b>Kindle edition on Amazon</b></a> &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HWYX5DNN"><b>Paperback on Amazon</b></a>
+</p>
+
+---
+
+## About the book
+
+*Mastering Databricks Lakeflow* teaches Databricks Lakeflow by building one complete data platform for FleetPulse, a fictional logistics company with five data sources. Chapter by chapter you ingest its data with **Lakeflow Connect** and **Auto Loader**, shape it with **Lakeflow Spark Declarative Pipelines** (formerly Delta Live Tables), orchestrate it with **Lakeflow Jobs**, and deploy, monitor, tune and secure it with **Declarative Automation Bundles**, system tables and Unity Catalog.
+
+This repository holds that platform as a project you can deploy, plus every code listing from the book, named by section.
+
+<p align="center">
+  <img src="docs/images/fleetpulse-reference-architecture.png" alt="FleetPulse reference architecture: five sources flow through bronze, silver and gold, run by Lakeflow Jobs under Unity Catalog" width="820">
+  <br><sub>Figure 1.4 from the book: the FleetPulse reference architecture</sub>
+</p>
+
+### What you will build
+
+- Ingestion of files, SaaS apps, databases and streams with Auto Loader, managed connectors, Kafka and Zerobus
+- Streaming tables and materialized views in SQL and Python, with expectations and a quarantine pattern
+- Change data capture and SCD Type 1 and Type 2 with AUTO CDC
+- A bronze, silver and gold medallion, plus a real-time path for operational alerts
+- A main job with triggers, retries, a reconciliation check and an audit step
+- CI/CD with bundles and GitHub Actions, unit tests and pipeline tests with known row counts
+- Monitoring and cost queries on event logs and system tables
+
+<p align="center">
+  <img src="docs/images/fleetpulse-medallion.png" alt="FleetPulse medallion: bronze, silver and gold tables" width="820">
+  <br><sub>Figure 10.1: the FleetPulse medallion after Chapter 10</sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/fleetpulse-end-to-end.png" alt="FleetPulse end to end: five sources, one lakehouse, four ways to use it" width="820">
+  <br><sub>Figure 21.1: the finished FleetPulse platform</sub>
+</p>
+
+The book explains every step, the design choices behind it and the trade-offs, with 26 diagrams, review questions in every chapter and a map to the Databricks Data Engineer Associate and Professional exams. **[Get the Kindle edition](https://www.amazon.com/dp/B0GZ46MK6C)** or **[the paperback](https://www.amazon.com/dp/B0HWYX5DNN)**.
 
 ## What is here
 
@@ -82,8 +125,21 @@ Then, if you created the catalog only for this book, run `DROP CATALOG fleetpuls
 
 Lakeflow changes quickly. If something does not work, open an issue with the section number, the error message and your cloud (AWS, Azure or Google Cloud).
 
+## Also in The Databricks Data and AI Engineering Series
+
+- *Databricks for Data Engineers*
+- *Mastering Databricks Unity Catalog*
+- *Mastering Databricks Lakebase*
+- *Building AI Agents on Databricks*
+- *Building Production Agentic Solutions on Databricks*
+- *The Data Architect's Guide to Databricks*
+- *Databricks AI/BI and Advanced Analytics*
+- *Databricks Genie & Ontology*
+
+[See all books by Khokan Sarkar on Amazon](https://www.amazon.com/s?k=Khokan+Sarkar+Databricks)
+
 ## Licence
 
-The code is under the [MIT Licence](LICENSE). The licence covers the code only: the text, diagrams and cover of the book are © Khokan Sarkar, all rights reserved.
+The code is under the [MIT Licence](LICENSE). The licence covers the code only: the text, diagrams and cover of the book, including the images in [`docs/images`](docs/images), are © Khokan Sarkar, all rights reserved.
 
 Databricks and Lakeflow are trademarks of Databricks, Inc. This is an independent project, not affiliated with or endorsed by Databricks.
