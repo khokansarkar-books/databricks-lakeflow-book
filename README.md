@@ -131,6 +131,10 @@ If this book or its code helped you, please consider leaving a short, honest rev
 
 **[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0GZ46MK6C)** · ⭐ Star this repository on GitHub
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/databricks-lakeflow/#posts): short, practical fixes for real problems
+
 ## Also in The Databricks Data and AI Engineering Series
 
 - *Databricks for Data Engineers*
